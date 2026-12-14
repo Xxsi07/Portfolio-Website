@@ -12,7 +12,7 @@ import './projects.css'
 
 const text = {
   pt: {
-    nav: ['Sobre', 'Competências', 'Experiência', 'Projetos', 'Galeria', 'Contacto'], role: 'Técnico de Sistemas & Programador', shortRole: 'IT · Sistemas · Web', status: 'Disponível para oportunidades', city: 'Porto, Portugal',
+    nav: ['Sobre', 'Competências', 'Experiência', 'Projetos', 'Galeria', 'Mais', 'Contacto'], role: 'Técnico de Sistemas & Programador', shortRole: 'IT · Sistemas · Web', status: 'Disponível para oportunidades', city: 'Porto, Portugal',
     intro: 'Sou o Francisco, um jovem técnico de informática do Porto. Gosto de perceber como as coisas funcionam — do hardware e das redes até às interfaces que usamos todos os dias.',
     aboutTitle: 'Construo, reparo e continuo a aprender.',
     about: 'Concluí o curso profissional de Técnico de Gestão e Programação de Sistemas Informáticos, nível 4 EQF. Procuro uma oportunidade onde possa aplicar o que já aprendi, enfrentar desafios maiores e crescer com uma equipa experiente.',
@@ -29,12 +29,12 @@ const text = {
     education: 'Formação', course: 'Técnico de Gestão e Programação de Sistemas Informáticos', school: 'Escola Básica e Secundária de Águas Santas', educationDate: '2023 — 2026 · Nível 4 EQF',
     contactTitle: 'Tem um problema interessante para resolver?', contactText: 'Estou disponível para part-time ou uma colaboração interessante.', mail: 'Enviar email', cv: 'Descarregar CV',
     stats: [['03', 'estágios'], ['02', 'países'], ['EQF 4', 'qualificação'], ['2026', 'formação concluída']], profile: 'Perfil', toolkit: 'Toolkit', currently: 'Neste momento', currentlyText: 'A aprofundar React e Node.js enquanto procuro o próximo desafio.',
-    gallery: 'Galeria', galleryLead: 'Alguns momentos fora do código e dos sistemas.', galleryOpen: 'Ampliar fotografia', galleryMore: 'Ver mais', galleryLess: 'Ver menos', galleryPrevious: 'Fotografia anterior', galleryNext: 'Fotografia seguinte',
+    gallery: 'Galeria', galleryLead: 'Alguns momentos fora do código e dos sistemas.', galleryOpen: 'Ampliar fotografia', galleryMore: 'Ver mais', galleryLess: 'Ver menos', galleryPrevious: 'Fotografia anterior', galleryNext: 'Fotografia seguinte', band: 'Mais', bandLead: 'Conheça a banda do meu amigo e ouça no Spotify.', bandListen: 'Ouvir no Spotify',
     projects: 'Projetos', projectsLead: 'Projetos públicos e experiências que vou construindo no GitHub.', projectsLoading: 'A carregar projetos…', projectsError: 'Não foi possível carregar os projetos.', projectsEmpty: 'Ainda não existem projetos públicos.', projectsMore: 'Ver mais projetos', projectsLess: 'Ver menos projetos', projectOpen: 'Ver no GitHub', projectDescription: 'Este projeto ainda não tem uma descrição no GitHub.',
     discordActive: 'Atividade no Discord', discordIdle: 'Sem atividade de jogo', discordIdleText: 'Online no Discord', discordOffline: 'Offline no Discord', discordLoading: 'A ligar ao Discord…', discordSession: 'Nesta sessão',
   },
   en: {
-    nav: ['About', 'Skills', 'Experience', 'Projects', 'Gallery', 'Contact'], role: 'IT Systems Technician & Developer', shortRole: 'IT · Systems · Web', status: 'Open to opportunities', city: 'Porto, Portugal',
+    nav: ['About', 'Skills', 'Experience', 'Projects', 'Gallery', 'More', 'Contact'], role: 'IT Systems Technician & Developer', shortRole: 'IT · Systems · Web', status: 'Open to opportunities', city: 'Porto, Portugal',
     intro: "I'm Francisco, a young IT technician from Porto. I like understanding how things work — from hardware and networks to the interfaces we use every day.",
     aboutTitle: 'I build, repair and keep learning.',
     about: 'I completed a vocational course in IT Systems Management and Programming, EQF level 4. I am looking for an opportunity to apply what I have learned, take on bigger challenges and grow alongside an experienced team.',
@@ -51,13 +51,13 @@ const text = {
     education: 'Education', course: 'IT Systems Management and Programming Technician', school: 'Escola Básica e Secundária de Águas Santas', educationDate: '2023 — 2026 · EQF level 4',
     contactTitle: 'Got an interesting problem to solve?', contactText: "I'm available for part-time work or an interesting collaboration.", mail: 'Send email', cv: 'Download CV',
     stats: [['03', 'internships'], ['02', 'countries'], ['EQF 4', 'qualification'], ['2026', 'course completed']], profile: 'Profile', toolkit: 'Toolkit', currently: 'Right now', currentlyText: 'Going deeper into React and Node.js while looking for the next challenge.',
-    gallery: 'Gallery', galleryLead: 'A few moments away from code and systems.', galleryOpen: 'Enlarge photo', galleryMore: 'View more', galleryLess: 'View less', galleryPrevious: 'Previous photo', galleryNext: 'Next photo',
+    gallery: 'Gallery', galleryLead: 'A few moments away from code and systems.', galleryOpen: 'Enlarge photo', galleryMore: 'View more', galleryLess: 'View less', galleryPrevious: 'Previous photo', galleryNext: 'Next photo', band: 'More', bandLead: 'Get to know my friend\'s band and listen on Spotify.', bandListen: 'Listen on Spotify',
     projects: 'Projects', projectsLead: 'Public projects and experiments I keep building on GitHub.', projectsLoading: 'Loading projects…', projectsError: 'Projects could not be loaded.', projectsEmpty: 'There are no public projects yet.', projectsMore: 'View more projects', projectsLess: 'View fewer projects', projectOpen: 'View on GitHub', projectDescription: 'This project does not have a GitHub description yet.',
     discordActive: 'Discord activity', discordIdle: 'No gaming activity', discordIdleText: 'Online on Discord', discordOffline: 'Offline on Discord', discordLoading: 'Connecting to Discord…', discordSession: 'This session',
   },
 }
 
-const navTargets = ['p0', 'p2', 'p1', 'p3', 'p4', 'p5']
+const navTargets = ['p0', 'p2', 'p1', 'p3', 'p4', 'p6', 'p5']
 
 const themeCookieName = 'xxsi-theme'
 function readThemePreference() {
@@ -154,6 +154,23 @@ function Gallery() {
       <img src={selected.src} alt={selected.alt} onClick={event => event.stopPropagation()}/>
       <p>{selectedIndex + 1} / {galleryItems.length}</p>
     </div>}
+  </section>
+}
+
+function FriendBand() {
+  const { t, lang } = useLang()
+  const spotifyUrl = 'https://open.spotify.com/intl-pt/artist/7CvxZ7RFssv3a7JnUzNBh5?si=zrxDYFu4QZK4IY69giGJxA'
+
+  return <section className="pgrid-band" id="p6">
+    <div className="pgrid-section-title"><span>06</span><h2>{t.band}</h2><p>{t.bandLead}</p></div>
+    <article className="band-banner">
+      <img className="band-banner-img" src="/band.png" alt="Banda do amigo" onError={(e)=>{e.target.style.display='none'}}/>
+      <div className="band-banner-copy">
+        <h3>T.S.H – Tormento Santo Hernâni</h3>
+        <p>Rock alternativo do Porto. Apoie a música independente.</p>
+        <a href={spotifyUrl} target="_blank" rel="noreferrer" className="band-banner-link" aria-label="Open on Spotify">{t.bandListen} <ArrowUpRight size={14}/></a>
+      </div>
+    </article>
   </section>
 }
 
@@ -349,10 +366,11 @@ function V1() {
     <section className="year-card"><b>{new Date().getFullYear()}</b><span>PROGRESS</span><div><i style={{width:`${year}%`}}></i></div><strong>{year}% · DAY {Math.ceil((Date.now()-start)/86400000)}/365</strong></section>
     <section className="pgrid-tools" id="p2"><p>{t.toolkit}</p><div>{t.groups.flatMap(g=>g.items).map(x=><span key={x} title={x}><ToolIcon name={x}/><small>{x}</small></span>)}</div></section>
     <section className="pgrid-exp" id="p1"><div className="pgrid-section-title"><span>01</span><h2>{t.experience}</h2><p>{t.experienceLead}</p></div>{t.experiences.map((e,i)=><article key={e.company}><div className="exp-icon">{i===0?<Wrench/>:i===1?<Globe2/>:<Network/>}</div><div><h3>{e.company}</h3><p>{e.role}</p><ul>{e.points.map(p=><li key={p}>{p}</li>)}</ul></div><div><span>{e.period}</span><small>{e.location}</small></div></article>)}</section>
-    <section className="pgrid-edu"><div><span>02</span><h2>{t.education}</h2></div><article><h3>{t.course}</h3><p>{t.school}</p><b>{t.educationDate}</b></article></section>
+    <section className="pgrid-edu"><div><span>02</span><h2>{t.education}</h2></div><div className="edu-grid"><article><h3>{t.course}</h3><p>{t.school}</p><b>{t.educationDate}</b></article><article><h3>{lang === 'pt' ? 'CTESP de Automação, Robótica e Eletrónica Industrial' : 'Higher Professional Technical Course in Automation, Robotics and Industrial Electronics'}</h3><p>{lang === 'pt' ? 'Instituto Politécnico de Bragança / ESTIG' : 'Polytechnic Institute of Bragança / ESTIG'}</p><b>{lang === 'pt' ? '2026 — 2028 · CTESP (2 anos)' : '2026 — 2028 · Higher Professional Technical Course (2 years)'}</b></article></div></section>
     <GitHubProjects/>
     <Gallery/>
-    <section className="pgrid-contact" id="p5"><div><span>05 / {t.nav[5]}</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div><MailLink>{t.mail} <ArrowUpRight/></MailLink></section>
+    <FriendBand/>
+    <section className="pgrid-contact" id="p5"><div><span>05 / {t.nav[t.nav.length - 1]}</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div><MailLink>{t.mail} <ArrowUpRight/></MailLink></section>
   </div><footer className="pgrid-foot"><span>xxsi.me © 2026</span><span>React · Spotify API</span></footer></main>
 }
 
